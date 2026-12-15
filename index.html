@@ -65,10 +65,16 @@ if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){el.remove()}else
 .nav a::after{content:"";position:absolute;left:50%;right:50%;bottom:2px;height:1px;background:var(--gd);transition:left .4s var(--ease),right .4s var(--ease)}.nav a:hover{color:var(--gd2)}.nav a:hover::after{left:0;right:0}
 .ic{display:flex;gap:4px}.ib{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;transition:color .3s,background .3s,transform .3s var(--ease)}.ib:hover{color:var(--gd);background:rgba(198,161,91,.1);transform:translateY(-2px)}.ib svg{width:22px;height:22px}
 .cnt{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:var(--bk);font:600 11px/18px Jost;text-align:center;padding:0 4px}.cnt.bump{animation:bump .5s var(--ease)}@keyframes bump{40%{transform:scale(1.5)}}
-.burger{display:none}.burger span{display:block;width:22px;height:1px;background:currentColor;margin:6px auto;transition:transform .4s}
-.mm{position:fixed;inset:0;z-index:49;background:rgba(8,8,8,.97);display:grid;place-content:center;gap:18px;text-align:center;opacity:0;pointer-events:none;transition:opacity .5s}
-.mm a{font:500 28px Cinzel;letter-spacing:.12em;transform:translateY(20px);opacity:0;transition:.6s var(--ease)}.mm.op{opacity:1;pointer-events:auto}.mm.op a{transform:none;opacity:1}
-@media(max-width:980px){.nav{display:none}.burger{display:block}.hd .wrap{gap:8px}.ic{margin-left:auto}.brand b{font-size:15px}}
+.burger{display:block}.burger span{display:block;width:22px;height:1px;background:currentColor;margin:6px auto;transition:transform .4s}
+.sd{position:fixed;top:0;left:0;bottom:0;z-index:61;width:min(400px,88vw);background:#0e0d0b;border-right:1px solid rgba(198,161,91,.25);display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .55s var(--ease)}.sd.op{transform:none}
+.sdh{display:flex;align-items:center;gap:10px;padding:20px 20px 10px}.sds{flex:1;display:flex;align-items:center;border:1px solid rgba(245,241,233,.2);padding:0 14px;transition:border-color .3s}.sds:focus-within{border-color:var(--gd)}.sds input{margin:0;border:0;padding:12px 0}.sds svg{width:20px;height:20px;color:var(--mu);flex:none}
+.sdb{position:relative;flex:1;overflow:hidden}.pn{position:absolute;inset:0;overflow:auto;padding:6px 20px 20px;transition:transform .5s var(--ease)}#pn2{transform:translateX(100%)}.sd.p2 #pn1{transform:translateX(-100%)}.sd.p2 #pn2{transform:none}
+.ml{display:flex;flex-direction:column}.ml a,.ml button{display:flex;justify-content:space-between;align-items:center;text-align:left;font:400 20px Jost;padding:17px 0;border-bottom:1px solid rgba(245,241,233,.07);transition:color .3s,padding .35s var(--ease)}.ml a:hover,.ml button:hover{color:var(--gd2);padding-left:8px}.ml i{font-style:normal;color:var(--gd)}.ml small{font-size:12px;color:var(--mu);letter-spacing:.1em}
+.sd.op .ml>*{animation:iu .5s var(--ease) both}.sd.op .ml>*:nth-child(2){animation-delay:.04s}.sd.op .ml>*:nth-child(3){animation-delay:.08s}.sd.op .ml>*:nth-child(4){animation-delay:.12s}.sd.op .ml>*:nth-child(5){animation-delay:.16s}.sd.op .ml>*:nth-child(6){animation-delay:.2s}.sd.op .ml>*:nth-child(7){animation-delay:.24s}
+.bk{color:var(--gd);font-size:13px;letter-spacing:.16em;text-transform:uppercase;padding:12px 0}#dsl:empty{display:none}#dsl{margin-bottom:10px}
+.sdf{display:flex;align-items:center;gap:14px;padding:18px 20px calc(18px + env(safe-area-inset-bottom));border-top:1px solid rgba(245,241,233,.1);font-size:15px}.sdf a,.sdf button{display:inline-flex;align-items:center;gap:8px;min-height:44px;transition:color .3s}.sdf a:hover,.sdf button:hover{color:var(--gd)}.sdf svg{width:22px;height:22px}.sdf .ig{margin-left:auto}
+@keyframes iu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(max-width:980px){.nav{display:none}.hd .wrap{gap:8px}.ic{margin-left:auto}.brand b{font-size:15px}}
 @media(max-width:420px){.brand b{display:none}}
 </style>
 <header class="hd" id="hd"><div class="wrap">
@@ -77,7 +83,10 @@ if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){el.remove()}else
 <nav class="nav" aria-label="Principal"><a href="#inicio">Início</a><a href="#vitrine" data-f="cam">Camisetas</a><a href="#vitrine" data-f="polo">Polos</a><a href="#vitrine" data-f="calc">Calçados</a><a href="#colecoes">Coleções</a><a href="#contato">Contato</a></nav>
 <div class="ic"><button class="ib" id="bSearch" aria-label="Pesquisar"><svg><use href="#i-search"/></svg></button><button class="ib" id="bUser" aria-label="Minha conta"><svg><use href="#i-user"/></svg></button><button class="ib" id="bBag" aria-label="Sacola"><svg><use href="#i-bag"/></svg><span class="cnt" id="cnt">0</span></button></div>
 </div></header>
-<nav class="mm" id="mm" aria-label="Menu móvel"><a href="#inicio">Início</a><a href="#vitrine" data-f="cam">Camisetas</a><a href="#vitrine" data-f="polo">Polos</a><a href="#vitrine" data-f="calc">Calçados</a><a href="#colecoes">Coleções</a><a href="#contato">Contato</a></nav>
+<aside class="sd" id="sd" aria-label="Menu"><div class="sdh"><label class="sds"><input id="dq" placeholder="Buscar" aria-label="Buscar camisetas" autocomplete="off"><svg><use href="#i-search"/></svg></label><button class="x" data-close aria-label="Fechar menu">×</button></div>
+<div class="sdb"><div class="pn" id="pn1"><div class="srl" id="dsl"></div><nav class="ml"><button data-pn="2">Produtos <i>→</i></button><a href="#inicio" data-cl>Início</a><button id="mTrack">Rastrear pedido</button><a href="#contato" data-cl>Contato</a><a href="#sobre" data-cl>Quem Somos</a><button id="mTroca">Trocas e Devoluções</button><button id="mTermos">Termos de Uso</button></nav></div>
+<div class="pn" id="pn2"><button class="bk" data-pn="1">← Voltar</button><nav class="ml" id="mcat"></nav></div></div>
+<div class="sdf"><button id="mPed"><svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z M4 7.5l8 4.5 8-4.5 M12 12v9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Meu pedido</button><a id="waMn" href="#"><svg><use href="#i-wa"/></svg>WhatsApp</a><a class="ig" href="https://instagram.com/wt_imports12" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a></div></aside>
 
 <style>
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
@@ -315,7 +324,7 @@ $('#cats').innerHTML=CATS.map((c,i)=>{const Q=P.filter(p=>p.c==c.k);return `<but
 // ui
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('op');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('op'),2600)}
 function open(el){closeAll();$(el).classList.add('op');$('#ov').classList.add('op');document.body.style.overflow='hidden'}
-function closeAll(){document.querySelectorAll('.dr,.md,.sr,.mm').forEach(e=>e.classList.remove('op'));$('#ov').classList.remove('op');document.body.style.overflow=''}
+function closeAll(){document.querySelectorAll('.dr,.md,.sr,.sd').forEach(e=>e.classList.remove('op'));$('#ov').classList.remove('op');document.body.style.overflow=''}
 function info(h){$('#infoBody').innerHTML=h;open('#mInfo')}
 
 // checkout
@@ -360,7 +369,15 @@ document.addEventListener('click',e=>{
  if(el=t.closest('[data-go]')){closeAll();setF('all');setTimeout(()=>{const c=[...document.querySelectorAll('[data-add]')].find(b=>b.dataset.add==el.dataset.go);c&&c.closest('.pc').scrollIntoView({block:'center'})},50)}
  if(t.closest('#bUser')){const o=st.get('wt-orders',[]);info(`<h3>MINHA CONTA</h3><p class="ey" style="margin-bottom:14px">Meus pedidos</p>${o.length?o.map(x=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid rgba(245,241,233,.08)"><span>${esc(x.num)}<br><small style="color:var(--mu)">${esc(x.d)} · ${x.n} item(ns)</small></span><span style="text-align:right">${brl(x.tot)}<br><a href="${wa(x.m)}" target="_blank" rel="noopener" style="color:var(--gd);font-size:13px">Reenviar</a></span></div>`).join(''):'<p style="color:var(--mu)">Os pedidos que você fizer neste navegador aparecem aqui.</p>'}`)}
  if(t.closest('#bPriv'))info(`<h3>POLÍTICA DE PRIVACIDADE</h3><p style="color:#cfc8bb">Os dados informados no pedido (nome, telefone e endereço) são usados apenas para atender, entregar e acompanhar sua compra. Eles ficam salvos no seu próprio navegador para agilizar próximos pedidos e são enviados à loja somente quando você envia a mensagem pelo WhatsApp. Não compartilhamos seus dados com terceiros.</p>`);
- if(t.closest('#burger')){const m=$('#mm');m.classList.contains('op')?closeAll():(m.classList.add('op'))}
+ if(t.closest('#burger')){open('#sd');$('#sd').classList.remove('p2');$('#dq').value='';$('#dsl').innerHTML=''}
+ if(el=t.closest('[data-pn]'))$('#sd').classList.toggle('p2',el.dataset.pn=='2');
+ if(t.closest('[data-cl]'))closeAll();
+ if(t.closest('#mPed'))$('#bUser').click();
+ if(t.closest('#mTrack')){const o=st.get('wt-orders',[]);info(`<h3>RASTREAR PEDIDO</h3><p style="color:#cfc8bb;margin-top:-8px">Informe o número do seu pedido (começa com WT-) e fale com a gente para saber como está a entrega.</p><label>Número do pedido<input id="trn" value="${esc(o[0]?o[0].num:'')}" placeholder="WT-..." autocomplete="off"></label><a class="btn gold" style="width:100%" id="trw" target="_blank" rel="noopener" href="#"><svg width="20" height="20"><use href="#i-wa"/></svg>Consultar no WhatsApp</a>${o.length?`<p class="ey" style="margin:26px 0 8px">Seus pedidos neste aparelho</p>`+o.map(x=>`<button class="trp" data-trp="${esc(x.num)}" style="display:flex;justify-content:space-between;width:100%;padding:12px 0;border-bottom:1px solid rgba(245,241,233,.08)"><span>${esc(x.num)}</span><small style="color:var(--mu)">${esc(x.d)} · ${brl(x.tot)}</small></button>`).join(''):''}`);trUpd()}
+ if(el=t.closest('[data-trp]')){$('#trn').value=el.dataset.trp;trUpd()}
+ if(t.closest('#mTroca'))info(`<h3>TROCAS E DEVOLUÇÕES</h3><div style="color:#cfc8bb"><p>Você pode pedir troca ou devolução em até <b style="color:var(--gd2)">7 dias corridos</b> depois de receber o pedido, como prevê o Código de Defesa do Consumidor para compras feitas a distância.</p><p>A peça precisa estar sem uso, com as etiquetas e na embalagem em que chegou.</p><p>Para trocar tamanho ou cor, chame a gente no WhatsApp com o número do pedido. Verificamos a disponibilidade e combinamos a troca.</p><p>Se a peça chegar com defeito, fale com a gente pelo WhatsApp que resolvemos com você.</p></div><a class="btn gold" style="width:100%;margin-top:10px" target="_blank" rel="noopener" href="${wa('Olá! Quero solicitar uma troca/devolução. Número do pedido: ')}"><svg width="20" height="20"><use href="#i-wa"/></svg>Solicitar pelo WhatsApp</a>`);
+ if(t.closest('#mTermos'))info(`<h3>TERMOS DE USO</h3><div style="color:#cfc8bb"><p>Os pedidos feitos no site são enviados para o nosso WhatsApp e só ficam confirmados depois que combinamos com você o pagamento, o frete e a entrega.</p><p>Preços e disponibilidade de cores e tamanhos podem mudar sem aviso. Se uma peça do seu pedido estiver indisponível, avisamos antes de cobrar.</p><p>As fotos são das próprias peças. A cor pode variar um pouco conforme a tela do seu aparelho.</p><p>Seus dados são usados só para atender o seu pedido, como explicado na Política de Privacidade.</p></div>`);
+
 });
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id!='fco')return;
  data={n:$('#fn').value.trim(),t:$('#ft').value.trim(),e:document.querySelector('[name=e]:checked').value,end:$('#fe').value.trim(),pg:$('#fp').value,o:$('#fo').value.trim()};
@@ -374,7 +391,7 @@ $('#sq').addEventListener('input',srch);
 
 // whatsapp links
 const gen='Olá! Vim pelo site da WT IMPORTS e gostaria de atendimento.';
-['#fab','#waTop','#waFt','#waFt2'].forEach(s=>{const a=$(s);a.href=wa(gen);a.target='_blank';a.rel='noopener'});
+['#fab','#waTop','#waFt','#waFt2','#waMn'].forEach(s=>{const a=$(s);a.href=wa(gen);a.target='_blank';a.rel='noopener'});
 const ct=$('#waCt');const upd=()=>{const n=$('#cn').value.trim();ct.href=wa((n?`Olá, sou ${n}. `:'')+$('#cm').value.trim())};
 $('#cn').addEventListener('input',upd);$('#cm').addEventListener('input',upd);ct.target='_blank';ct.rel='noopener';upd();
 
@@ -383,6 +400,9 @@ const hd=$('#hd'),pbg=$('#pbg'),pin=$('#pin');let tk=0;
 addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{const y=scrollY;hd.classList.toggle('sc',y>40);if(y<innerHeight)pbg.style.transform=`translateY(${y*.3}px)`;const r=pin.parentNode.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)pin.style.transform=`translateY(${(r.top-innerHeight/2)*-.08}px)`;tk=0})},{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 function obs(){document.querySelectorAll('.rv:not(.in)').forEach(e=>io.observe(e))}
+$('#mcat').innerHTML=F.map(f=>{const n=P.filter(p=>match(p,f.k)).length;return `<a href="#vitrine" data-f="${f.k}">${f.n} <small>${n?n+(n>1?' marcas':' marca'):'em breve'}</small></a>`}).join('');
+function trUpd(){const n=$('#trn').value.trim();$('#trw').href=wa('Olá! Quero saber como está o meu pedido'+(n?' '+n:'')+'.')}
+document.addEventListener('input',e=>{if(e.target.id=='trn')trUpd();if(e.target.id=='dq'){const q=e.target.value.trim().toLowerCase();$('#dsl').innerHTML=q?(P.filter(p=>(p.n+' '+p.v.map(v=>v.cor).join(' ')).toLowerCase().includes(q)).map(p=>`<button data-go="${p.id}">${esc(p.n)} · ${p.v.length} ${p.v.length>1?'cores':'cor'}</button>`).join('')||'<p style="color:var(--mu)">Nenhuma peça encontrada.</p>'):''}});
 renderF();renderG();renderC();obs();
 }
 </script>
