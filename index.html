@@ -139,7 +139,8 @@ if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){el.remove()}else
 .sz button{min-width:38px;height:34px;border:1px solid rgba(245,241,233,.3);font-size:12px;transition:.3s}.sz button:hover{border-color:var(--gd);color:var(--gd)}.sz button.on{background:var(--gd);color:var(--bk);border-color:var(--gd)}
 .pc{display:flex;flex-direction:column}.pc .pi{padding:14px 2px 0;flex:1;display:flex;flex-direction:column}.pc .add{margin-top:auto}.pk{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin:0}
 .pc h3{font:500 18px/1.25 "Cormorant Garamond",serif;margin:4px 0 6px}
-.nf{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;color:rgba(0,0,0,.55)}.nf svg{width:38%;aspect-ratio:1;opacity:.55}.nf span{font:500 10px Jost;letter-spacing:.2em;text-transform:uppercase;background:rgba(8,8,8,.75);color:var(--gd);padding:6px 10px}.pr{margin:0 0 14px;display:flex;gap:10px;align-items:baseline}.pr s{color:var(--mu);font-size:14px}.pr b{font-weight:500;color:var(--gd2);font-size:17px}
+.nf{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;color:rgba(0,0,0,.55)}.nf svg{width:38%;aspect-ratio:1;opacity:.55}.nf span{font:500 10px Jost;letter-spacing:.2em;text-transform:uppercase;background:rgba(8,8,8,.75);color:var(--gd);padding:6px 10px}.cr{margin:0 0 8px;font-size:12px;color:var(--mu)}.sw{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.dot{width:22px;height:22px;border-radius:50%;background:var(--c);border:1px solid rgba(245,241,233,.35);box-shadow:0 0 0 2px var(--bk);transition:transform .25s var(--ease),box-shadow .25s}.dot:hover{transform:scale(1.15)}.dot.on{box-shadow:0 0 0 2px var(--bk),0 0 0 3px var(--gd)}.pc .ph img{animation:fi .45s ease}@keyframes fi{from{opacity:.3}}
+.pr{margin:0 0 14px;display:flex;gap:10px;align-items:baseline}.pr s{color:var(--mu);font-size:14px}.pr b{font-weight:500;color:var(--gd2);font-size:17px}
 .add{width:100%;min-height:44px;font-size:11px;padding:0 10px;letter-spacing:.12em}.add.ok{color:var(--bk)}.add.ok::after{transform:scaleY(1)}
 .demo{text-align:center;color:var(--mu);font-size:13px;margin-top:36px}
 @media(max-width:600px){#vitrine .wrap{padding:0 10px}.flt{gap:6px}.chip{min-height:36px;padding:0 12px;font-size:11px}
@@ -148,7 +149,7 @@ if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){el.remove()}else
 .pr{margin:0 0 8px;gap:4px;flex-wrap:wrap}.pr b{font-size:12px}.pr s{font-size:10px}
 .add{min-height:32px;font-size:0;letter-spacing:0;padding:0;gap:0}.add::before{content:"+ Sacola";font-size:10px;letter-spacing:.08em;position:relative;z-index:1}.add.ok::before{content:"✓"}
 .sz{transform:none;inset:auto 4px 4px auto;padding:0;gap:3px;background:none;backdrop-filter:none}.sz button{min-width:22px;height:22px;font-size:10px}
-.tg{top:4px;left:4px;gap:3px}.tg span{font-size:8px;padding:4px 5px}.nf{gap:4px}.nf span{font-size:7px;padding:3px 5px;letter-spacing:.1em}}
+.cr{font-size:10px;margin:0 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sw{gap:5px;margin:0 0 7px}.dot{width:14px;height:14px;box-shadow:0 0 0 1.5px var(--bk)}.dot.on{box-shadow:0 0 0 1.5px var(--bk),0 0 0 2.5px var(--gd)}.dot::after{content:'';position:absolute;inset:-8px}.dot{position:relative}.tg{top:4px;left:4px;gap:3px}.tg span{font-size:8px;padding:4px 5px}.nf{gap:4px}.nf span{font-size:7px;padding:3px 5px;letter-spacing:.1em}}
 </style>
 <section class="sec" id="vitrine" style="background:linear-gradient(#080808,#0d0c0a)"><div class="wrap">
 <div class="sh rv"><p class="ey">Vitrine</p><h2>Nossas peças</h2><div class="dia">◆</div></div>
@@ -255,72 +256,61 @@ const F=[{k:'all',n:'Todos'},...CATS];
 // {id:1,n:'Camiseta preta',c:'cam',img:'foto.jpg',p:199,pr:169,sz:['M','G'],nv:1}
 // c = aba (cam, polo, cms, berm, calca, calc) · p = preço · pr = promocional (opcional) · sz = tamanhos · nv:1 = selo Lançamento
 const P=[
- {id:1,n:'Camiseta Lacoste vermelha',c:'cam',img:'img/01.jpg',p:109.99,sz:['M']},
- {id:2,n:'Camiseta Emporio Armani bege',c:'cam',img:'img/02.jpg',p:109.99,sz:['G']},
- {id:3,n:'Camiseta Gucci azul-marinho',c:'cam',img:'img/03.jpg',p:109.99,sz:['M']},
- {id:4,n:'Camiseta Dolce & Gabbana bege',c:'cam',img:'img/04.jpg',p:109.99,sz:['M']},
- {id:5,n:'Camiseta Dolce & Gabbana preta',c:'cam',img:'img/05.jpg',p:109.99,sz:['M']},
- {id:6,n:'Camiseta Aramis preta',c:'cam',img:'img/06.jpg',p:109.99,sz:['G']},
- {id:7,n:'Camiseta Emporio Armani preta, logo branco',c:'cam',img:'img/07.jpg',p:109.99,sz:['G']},
- {id:8,n:'Camiseta EA7 Emporio Armani preta',c:'cam',img:'img/08.jpg',p:109.99,sz:['G']},
- {id:9,n:'Camiseta Brooksfield vinho',c:'cam',img:'img/09.jpg',p:109.99,sz:['G']},
- {id:10,n:'Camiseta Brooksfield preta',c:'cam',img:'img/10.jpg',p:109.99,sz:['M']},
- {id:11,n:'Camiseta Emporio Armani azul-marinho',c:'cam',img:'img/11.jpg',p:109.99,sz:['M']},
- {id:12,n:'Camiseta EA7 Emporio Armani bege',c:'cam',img:'img/12.jpg',p:109.99,sz:['G']},
- {id:13,n:'Camiseta Brooksfield verde',c:'cam',img:'img/13.jpg',p:109.99,sz:['M']},
- {id:14,n:'Camiseta EA7 Emporio Armani vinho',c:'cam',img:'img/14.jpg',p:109.99,sz:['G']},
- {id:15,n:'Camiseta Armani Exchange bege',c:'cam',img:'img/15.jpg',p:109.99,sz:['M']},
- {id:16,n:'Camiseta Tommy Hilfiger preta',c:'cam',img:'img/16.jpg',p:109.99,sz:['G']},
- {id:17,n:'Camiseta Hugo Boss preta',c:'cam',img:'img/17.jpg',p:109.99,sz:['M']},
- {id:18,n:'Camiseta Polo Ralph Lauren cinza',c:'cam',img:'img/18.jpg',p:109.99,sz:['M']},
- {id:19,n:'Camiseta EA7 Emporio Armani azul-marinho, logo dourado',c:'cam',img:'img/19.jpg',p:109.99,sz:['M']},
- {id:20,n:'Camiseta Emporio Armani preta, logo tom sobre tom',c:'cam',img:'img/20.jpg',p:109.99,sz:['G']},
- {id:21,n:'Camiseta EA7 Emporio Armani preta',c:'cam',img:'img/21.jpg',p:109.99,sz:['M']},
- {id:22,n:'Camiseta Hugo Boss vinho',c:'cam',img:'img/22.jpg',p:109.99,sz:['G']},
- {id:23,n:'Camiseta Diesel vinho',c:'cam',img:'img/23.jpg',p:109.99,sz:['M']},
- {id:24,n:'Camiseta Tommy Hilfiger cinza',c:'cam',col:'#8d8f8c',p:109.99,sz:['G']},
- {id:25,n:'Camiseta Emporio Armani branca',c:'cam',col:'#ecebe6',p:109.99,sz:['M']},
- {id:26,n:'Camiseta Diesel verde',c:'cam',col:'#1f4a2e',p:109.99,sz:['G']}];
+ {id:'lacoste',n:'Lacoste',c:'cam',p:109.99,v:[{cor:'Vermelha',hex:'#b3121f',img:'img/01.jpg',sz:['M']}]},
+ {id:'ea',n:'Emporio Armani',c:'cam',p:109.99,v:[{cor:'Preta, logo branco',hex:'#111',img:'img/07.jpg',sz:['G']},{cor:'Preta, logo preto',hex:'#111',img:'img/20.jpg',sz:['G']},{cor:'Bege',hex:'#b89f7c',img:'img/02.jpg',sz:['G']},{cor:'Azul-marinho',hex:'#1d2340',img:'img/11.jpg',sz:['M']},{cor:'Branca',hex:'#efede7',sz:['M']}]},
+ {id:'ea7',n:'EA7 Emporio Armani',c:'cam',p:109.99,v:[{cor:'Preta',hex:'#111',img:'img/08.jpg',sz:['M','G']},{cor:'Bege',hex:'#b89f7c',img:'img/12.jpg',sz:['G']},{cor:'Vinho',hex:'#5e1424',img:'img/14.jpg',sz:['G']},{cor:'Azul-marinho, logo dourado',hex:'#1d2340',img:'img/19.jpg',sz:['M']}]},
+ {id:'gucci',n:'Gucci',c:'cam',p:109.99,v:[{cor:'Azul-marinho',hex:'#1d2340',img:'img/03.jpg',sz:['M']}]},
+ {id:'dg',n:'Dolce & Gabbana',c:'cam',p:109.99,v:[{cor:'Bege',hex:'#b89f7c',img:'img/04.jpg',sz:['M']},{cor:'Preta',hex:'#111',img:'img/05.jpg',sz:['M']}]},
+ {id:'brooks',n:'Brooksfield',c:'cam',p:109.99,v:[{cor:'Preta',hex:'#111',img:'img/10.jpg',sz:['M']},{cor:'Vinho',hex:'#5e1424',img:'img/09.jpg',sz:['G']},{cor:'Verde',hex:'#1f5a35',img:'img/13.jpg',sz:['M']}]},
+ {id:'boss',n:'Hugo Boss',c:'cam',p:109.99,v:[{cor:'Preta',hex:'#111',img:'img/17.jpg',sz:['M']},{cor:'Vinho',hex:'#5e1424',img:'img/22.jpg',sz:['G']}]},
+ {id:'tommy',n:'Tommy Hilfiger',c:'cam',p:109.99,v:[{cor:'Preta',hex:'#111',img:'img/16.jpg',sz:['G']},{cor:'Cinza',hex:'#8d8f8c',sz:['G']}]},
+ {id:'diesel',n:'Diesel',c:'cam',p:109.99,v:[{cor:'Vinho',hex:'#5e1424',img:'img/23.jpg',sz:['M']},{cor:'Verde',hex:'#1f4a2e',sz:['G']}]},
+ {id:'ax',n:'Armani Exchange',c:'cam',p:109.99,v:[{cor:'Bege',hex:'#b89f7c',img:'img/15.jpg',sz:['M']}]},
+ {id:'rl',n:'Polo Ralph Lauren',c:'cam',p:109.99,v:[{cor:'Cinza',hex:'#9a9b8e',img:'img/18.jpg',sz:['M']}]},
+ {id:'aramis',n:'Aramis',c:'cam',p:109.99,v:[{cor:'Preta',hex:'#111',img:'img/06.jpg',sz:['G']}]}];
 const CN=Object.fromEntries(CATS.map(c=>[c.k,c.n]));
 const has=k=>P.some(p=>p.c==k);
 CATS.sort((a,b)=>has(b.k)-has(a.k));F.splice(1,F.length,...CATS);
 const match=(p,k)=>k=='all'||(k=='novo'&&p.nv)||p.c==k;
 const price=p=>p.pr||p.p;
-const img=p=>p.img?`<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">`:`<div class="nf" style="background:${esc(p.col||'#1a1916')}"><svg><use href="#logo"/></svg><span>Foto em breve</span></div>`;
+const img=(p,v)=>v.img?`<img src="${esc(v.img)}" alt="${esc(p.n+' '+v.cor)}" loading="lazy">`:`<div class="nf" style="background:${esc(v.hex)}"><svg><use href="#logo"/></svg><span>Foto em breve</span></div>`;
 const byId=id=>P.find(p=>p.id==id);
+const nm=i=>{const p=byId(i.id);return 'Camiseta '+p.n+' '+p.v[i.v].cor.toLowerCase()};
+const sel=Object.fromEntries(P.map(p=>[p.id,{v:0,s:p.v[0].sz.length==1?p.v[0].sz[0]:''}]));
 
-let cart=st.get('wt-cart',[]).filter(i=>byId(i.id)), filter='all', pick=Object.fromEntries(P.filter(p=>p.sz&&p.sz.length==1).map(p=>[p.id,p.sz[0]]));
+let cart=st.get('wt-cart2',[]).filter(i=>byId(i.id)&&byId(i.id).v[i.v]), filter='all';
 
-$('#cats').innerHTML=CATS.map((c,i)=>`<button class="cat rv${has(c.k)?' has':''}" style="transition-delay:${i%3*.12}s" data-f="${c.k}">${(L=>L.length?`<div class="mo">${L.map(p=>`<img src="${esc(p.img)}" alt="" loading="lazy">`).join('')}</div>`:'<svg><use href="#logo"/></svg>')(P.filter(p=>p.c==c.k&&p.img).slice(0,6))}<div class="lb"><h3>${c.n}</h3><small>${(n=>n?n+(n>1?' peças':' peça'):'Em breve')(P.filter(p=>match(p,c.k)).length)} <i>→</i></small></div></button>`).join('');
-function renderF(){$('#flt').innerHTML=F.map(f=>`<button class="chip ${f.k==filter?'on':''}" data-chip="${f.k}">${f.n}</button>`).join('')}
+function card(p){const S=sel[p.id],v=p.v[S.v];return `<div class="ph">${img(p,v)}<div class="sz">${v.sz.map(s=>`<button data-sz="${p.id}|${s}" class="${S.s==s?'on':''}" aria-label="Tamanho ${s}">${s}</button>`).join('')}</div></div>
+ <div class="pi"><h3>${esc(p.n)}</h3><p class="cr">${esc(v.cor)}</p>${p.v.length>1?`<div class="sw">${p.v.map((x,k)=>`<button class="dot${k==S.v?' on':''}" style="--c:${esc(x.hex)}" data-v="${p.id}|${k}" aria-label="Cor ${esc(x.cor)}" title="${esc(x.cor)}"></button>`).join('')}</div>`:''}<p class="pr"><b>${brl(price(p))}</b></p>
+ <button class="btn add" data-add="${p.id}">Adicionar à sacola</button></div>`}
 function renderG(){
  const L=P.filter(p=>match(p,filter));
- if(!L.length){const nm=filter=='all'?'a nova coleção':(CN[filter]||'').toLowerCase();$('#grid').innerHTML=`<div class="vz rv"><svg><use href="#logo"/></svg><h3>Novidades em breve</h3><p>Estamos preparando ${esc(nm)}. Fale com a gente para saber das peças e tamanhos disponíveis.</p><a class="btn gold" href="${wa('Olá! Quero saber das peças disponíveis'+(filter=='all'?'':' em '+CN[filter])+' na WT IMPORTS.')}" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-wa"/></svg>Consultar no WhatsApp</a></div>`;obs();return}
- $('#grid').innerHTML=L.map((p,i)=>`<article class="pc rv" style="transition-delay:${i%4*.08}s">
- <div class="ph"><div class="tg">${p.nv?'<span>Lançamento</span>':''}${p.pr?`<span class="off">-${Math.round(100-p.pr/p.p*100)}%</span>`:''}</div>${img(p)}
- ${p.sz?`<div class="sz">${p.sz.map(s=>`<button data-sz="${p.id}|${s}" class="${pick[p.id]==s?'on':''}" aria-label="Tamanho ${s}">${s}</button>`).join('')}</div>`:''}</div>
- <div class="pi"><p class="pk">${CN[p.c]}</p><h3 title="${esc(p.n)}">${esc(p.n.replace(/^Camiseta /,''))}</h3><p class="pr">${p.pr?`<s>${brl(p.p)}</s><b>${brl(p.pr)}</b>`:`<b>${brl(p.p)}</b>`}</p>
- <button class="btn add" data-add="${p.id}">Adicionar à sacola</button></div></article>`).join('');
+ if(!L.length){const nm2=filter=='all'?'a nova coleção':(CN[filter]||'').toLowerCase();$('#grid').innerHTML=`<div class="vz rv"><svg><use href="#logo"/></svg><h3>Novidades em breve</h3><p>Estamos preparando ${esc(nm2)}. Fale com a gente para saber das peças e tamanhos disponíveis.</p><a class="btn gold" href="${wa('Olá! Quero saber das peças disponíveis'+(filter=='all'?'':' em '+CN[filter])+' na WT IMPORTS.')}" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-wa"/></svg>Consultar no WhatsApp</a></div>`;obs();return}
+ $('#grid').innerHTML=L.map((p,i)=>`<article class="pc rv" data-id="${p.id}" style="transition-delay:${i%4*.08}s">${card(p)}</article>`).join('');
  obs();
 }
+function reCard(id){const a=document.querySelector(`.pc[data-id="${id}"]`);if(a)a.innerHTML=card(byId(id))}
 function setF(k){filter=k;renderF();renderG()}
+function renderF(){$('#flt').innerHTML=F.map(f=>`<button class="chip ${f.k==filter?'on':''}" data-chip="${f.k}">${f.n}</button>`).join('')}
 
 // cart
-const save=()=>st.set('wt-cart',cart);
+const save=()=>st.set('wt-cart2',cart);
 const count=()=>cart.reduce((s,i)=>s+i.q,0), total=()=>cart.reduce((s,i)=>s+price(byId(i.id))*i.q,0);
 function renderC(){
  $('#cnt').textContent=count();
- $('#db').innerHTML=cart.length?cart.map((i,x)=>{const p=byId(i.id);return `<div class="it"><div class="th">${img(p)}</div><div><h4>${p.n}</h4><small>${i.s?'Tam. '+i.s+' · ':''}${brl(price(p))}</small><br><span class="q"><button data-q="${x}|-1" aria-label="Diminuir">−</button><span>${i.q}</span><button data-q="${x}|1" aria-label="Aumentar">+</button></span></div><div style="text-align:right"><b style="font-weight:500">${brl(price(p)*i.q)}</b><br><button class="rm" data-rm="${x}">Remover</button></div></div>`}).join(''):'<p class="emp">Sua sacola está vazia.</p>';
+ $('#db').innerHTML=cart.length?cart.map((i,x)=>{const p=byId(i.id);return `<div class="it"><div class="th">${img(p,p.v[i.v])}</div><div><h4>${esc(nm(i))}</h4><small>Tam. ${esc(i.s)} · ${brl(price(p))}</small><br><span class="q"><button data-q="${x}|-1" aria-label="Diminuir">−</button><span>${i.q}</span><button data-q="${x}|1" aria-label="Aumentar">+</button></span></div><div style="text-align:right"><b style="font-weight:500">${brl(price(p)*i.q)}</b><br><button class="rm" data-rm="${x}">Remover</button></div></div>`}).join(''):'<p class="emp">Sua sacola está vazia.</p>';
  $('#df').innerHTML=cart.length?`<div class="tot"><span>Subtotal</span><b>${brl(total())}</b></div><p style="color:var(--mu);font-size:13px;margin:0 0 16px">Frete e prazo combinados no atendimento pelo WhatsApp.</p><button class="btn gold" style="width:100%" id="goCo">Finalizar pedido</button><button class="btn" style="width:100%;margin-top:10px" data-close>Continuar comprando</button>`:`<button class="btn gold" style="width:100%" data-close>Explorar coleção</button>`;
 }
-function add(id,s,from){
- const e=cart.find(i=>i.id==id&&i.s==s); e?e.q++:cart.push({id,s,q:1}); save(); renderC();
+function add(id,v,s,from){
+ const e=cart.find(i=>i.id==id&&i.v==v&&i.s==s); e?e.q++:cart.push({id,v,s,q:1}); save(); renderC();
  const c=$('#cnt');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');
  if(from){const a=from.getBoundingClientRect(),b=$('#bBag').getBoundingClientRect(),d=document.createElement('div');d.className='fly';document.body.append(d);
   d.animate([{transform:`translate(${a.left+a.width/2}px,${a.top}px)`},{transform:`translate(${b.left+b.width/2}px,${b.top+b.height/2}px) scale(.4)`,opacity:.3}],{duration:750,easing:'cubic-bezier(.5,-.4,.6,1)'}).onfinish=()=>d.remove();
   from.classList.add('ok');from.textContent='✓ Adicionado';setTimeout(()=>{from.classList.remove('ok');from.textContent='Adicionar à sacola'},1600)}
- toast(byId(id).n+' adicionado à sacola');
+ toast(nm({id,v})+' (tam. '+s+') adicionada à sacola');
 }
+
+$('#cats').innerHTML=CATS.map((c,i)=>{const Q=P.filter(p=>p.c==c.k);return `<button class="cat rv${Q.length?' has':''}" style="transition-delay:${i%3*.12}s" data-f="${c.k}">${Q.length?`<div class="mo">${Q.map(p=>p.v.find(v=>v.img)).filter(Boolean).slice(0,6).map(v=>`<img src="${esc(v.img)}" alt="" loading="lazy">`).join('')}</div>`:'<svg><use href="#logo"/></svg>'}<div class="lb"><h3>${c.n}</h3><small>${Q.length?Q.length+(Q.length>1?' marcas':' marca'):'Em breve'} <i>→</i></small></div></button>`}).join('');
 
 // ui
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('op');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('op'),2600)}
@@ -340,7 +330,7 @@ function coForm(){
  <p class="err" id="er"></p><button class="btn gold" style="width:100%">Revisar pedido · ${brl(total())}</button></form>`;
 }
 function msg(num){
- return `*Novo pedido — WT IMPORTS*\nPedido: ${num}\n\n*Cliente:* ${data.n}\n*WhatsApp:* ${data.t}\n\n*Itens:*\n${cart.map(i=>{const p=byId(i.id);return `• ${i.q}x ${p.n}${i.s?' (Tam. '+i.s+')':''} — ${brl(price(p)*i.q)}`}).join('\n')}\n\n*Subtotal:* ${brl(total())}\n*Recebimento:* ${data.e=='ret'?'Retirada na loja':'Entrega em '+data.end}\n*Pagamento:* ${data.pg}${data.o?'\n*Obs.:* '+data.o:''}`;
+ return `*Novo pedido — WT IMPORTS*\nPedido: ${num}\n\n*Cliente:* ${data.n}\n*WhatsApp:* ${data.t}\n\n*Itens:*\n${cart.map(i=>{const p=byId(i.id);return `• ${i.q}x ${nm(i)} (Tam. ${i.s}) — ${brl(price(p)*i.q)}`}).join('\n')}\n\n*Subtotal:* ${brl(total())}\n*Recebimento:* ${data.e=='ret'?'Retirada na loja':'Entrega em '+data.end}\n*Pagamento:* ${data.pg}${data.o?'\n*Obs.:* '+data.o:''}`;
 }
 function review(){
  const d=new Date(),num='WT-'+String(d.getDate()).padStart(2,'0')+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getHours())+String(d.getMinutes()).padStart(2,'0')+String(Math.floor(Math.random()*90+10));
@@ -357,8 +347,9 @@ document.addEventListener('click',e=>{
  if(el=t.closest('.btn'))ripple(el,e);
  if(el=t.closest('[data-f]')){setF(el.dataset.f);if(el.classList.contains('cat'))$('#vitrine').scrollIntoView();closeAll();if(el.tagName=='BUTTON')e.preventDefault()}
  if(el=t.closest('[data-chip]'))setF(el.dataset.chip);
- if(el=t.closest('[data-sz]')){const[id,s]=el.dataset.sz.split('|');pick[id]=s;el.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b==el))}
- if(el=t.closest('[data-add]')){const p=byId(el.dataset.add);if(p.sz&&!pick[p.id]){toast('Escolha o tamanho antes de adicionar');const z=el.closest('.pc').querySelector('.sz');z.style.transform='none';z.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});return}add(p.id,pick[p.id]||'',el)}
+ if(el=t.closest('[data-v]')){const[id,k]=el.dataset.v.split('|');const p=byId(id),v=p.v[+k];sel[id]={v:+k,s:v.sz.length==1?v.sz[0]:''};reCard(id)}
+ if(el=t.closest('[data-sz]')){const[id,s]=el.dataset.sz.split('|');sel[id].s=s;el.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b==el))}
+ if(el=t.closest('[data-add]')){const id=el.dataset.add,S=sel[id];if(!S.s){toast('Escolha o tamanho antes de adicionar');const z=el.closest('.pc').querySelector('.sz');z.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});return}add(id,S.v,S.s,el)}
  if(el=t.closest('[data-q]')){const[x,d]=el.dataset.q.split('|').map(Number);cart[x].q+=d;if(cart[x].q<1)cart.splice(x,1);save();renderC()}
  if(el=t.closest('[data-rm]')){cart.splice(+el.dataset.rm,1);save();renderC()}
  if(t.closest('[data-close]')||t.id=='ov'||t.classList.contains('md'))closeAll();
@@ -378,7 +369,7 @@ document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id!='fco')
 document.addEventListener('change',e=>{if(e.target.name=='e')$('#lend').hidden=e.target.value=='ret'});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')closeAll()});
 function ripple(el,e){const r=el.getBoundingClientRect(),s=Math.max(r.width,r.height),d=document.createElement('span');d.className='rip';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;el.append(d);setTimeout(()=>d.remove(),650)}
-function srch(){const q=$('#sq').value.trim().toLowerCase();$('#srl').innerHTML=P.filter(p=>!q||p.n.toLowerCase().includes(q)||CN[p.c].toLowerCase().includes(q)).map(p=>`<button data-go="${p.id}">${esc(p.n)} — ${brl(price(p))}</button>`).join('')||'<p style="color:var(--mu)">Nenhuma peça encontrada.</p>'}
+function srch(){const q=$('#sq').value.trim().toLowerCase();$('#srl').innerHTML=P.filter(p=>!q||(p.n+' '+p.v.map(v=>v.cor).join(' ')+' '+CN[p.c]).toLowerCase().includes(q)).map(p=>`<button data-go="${p.id}">${esc(p.n)} · ${p.v.length} ${p.v.length>1?'cores':'cor'} — ${brl(price(p))}</button>`).join('')||'<p style="color:var(--mu)">Nenhuma peça encontrada.</p>'}
 $('#sq').addEventListener('input',srch);
 
 // whatsapp links
